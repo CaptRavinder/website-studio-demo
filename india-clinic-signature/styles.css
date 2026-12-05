@@ -1,0 +1,1636 @@
+/* ==========================================================================
+   Aranya Family Practice — Signature Editorial Stylesheet
+   Palette: warm ivory paper, deep forest-teal ink, soft sage panels, brass
+   ========================================================================== */
+
+:root {
+  --paper: #F7F4EE;
+  --paper-warm: #EFEAE0;
+  --ink: #16302B;
+  --muted: #55665F;
+  --accent: #1F5A4F;
+  --accent-deep: #154239;
+  --soft: #E4EBE4;
+  --metal: #A8803A;
+  --metal-text: #74551C;
+  --metal-light: #DFC085;
+
+  --rule: rgba(22, 48, 43, 0.14);
+  --rule-strong: rgba(22, 48, 43, 0.28);
+  --rule-on-dark: rgba(247, 244, 238, 0.18);
+  --ink-on-dark-muted: rgba(247, 244, 238, 0.78);
+
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hi: 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;
+
+  --container: 76rem;
+  --gutter: clamp(1.15rem, 3.6vw, 3rem);
+  --space-section: clamp(4.25rem, 8.5vw, 7.75rem);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  padding-bottom: 4.75rem;
+  overflow-x: clip;
+  max-width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (min-width: 760px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+[lang="hi"] {
+  font-family: var(--font-hi);
+}
+
+/* Language toggle visibility */
+.alt {
+  display: none;
+}
+
+.show-alt .alt {
+  display: block;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.reviews :focus-visible,
+.site-footer :focus-visible,
+.dock :focus-visible {
+  outline-color: var(--metal-light);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: min(100%, var(--container));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ==========================================================================
+   Sample Banner & Skip Link
+   ========================================================================== */
+
+.sample-banner {
+  margin: 0;
+  padding: 0.45rem var(--gutter);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  line-height: 1.4;
+  border-bottom: 1px solid rgba(168, 128, 58, 0.4);
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  font-size: 0.875rem;
+  border: 1px solid var(--metal);
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* ==========================================================================
+   Sticky Minimal Header
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.25rem;
+  padding-block: 0.55rem;
+}
+
+.wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  text-decoration: none;
+  line-height: 1.05;
+  min-height: 44px;
+  justify-content: center;
+}
+
+.wordmark-main {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.wordmark-sub {
+  margin-top: 0.12rem;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.site-nav {
+  display: none;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 48px;
+  padding: 0.4rem 0.9rem;
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+
+.lang-toggle:hover {
+  border-color: var(--ink);
+  background: var(--paper-warm);
+}
+
+.lang-toggle[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.header-call {
+  display: none;
+}
+
+@media (min-width: 760px) {
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.1rem, 2.4vw, 2.25rem);
+  }
+
+  .site-nav a {
+    position: relative;
+    padding-block: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    transition: color 200ms ease;
+  }
+
+  .site-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--metal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 280ms var(--ease-editorial);
+  }
+
+  .site-nav a:hover {
+    color: var(--accent);
+  }
+
+  .site-nav a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .lang-toggle {
+    min-height: 38px;
+    padding: 0.35rem 0.85rem;
+  }
+
+  .header-call {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    min-height: 38px;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  .header-call-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--metal-text);
+  }
+
+  .header-call:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .header-call:hover .header-call-label {
+    color: var(--metal-light);
+  }
+}
+
+/* ==========================================================================
+   Buttons & Editorial Links
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.85rem 1.7rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, transform 240ms var(--ease-editorial);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  transform: translateY(-1px);
+}
+
+.btn-quiet {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+.btn-quiet:hover {
+  border-color: var(--ink);
+  background: var(--paper-warm);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--metal);
+  padding-bottom: 0.1rem;
+  font-weight: 500;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.text-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (min-width: 760px) {
+  .text-link {
+    min-height: auto;
+    padding-bottom: 0.18rem;
+  }
+}
+
+/* ==========================================================================
+   Hero — Asymmetric Flagship Editorial Split
+   ========================================================================== */
+
+.hero {
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.hero-copy {
+  padding: clamp(2rem, 5vw, 3.25rem) var(--gutter) clamp(2rem, 4.5vw, 3rem);
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.eyebrow-rule {
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  background: var(--metal);
+  flex-shrink: 0;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 4.4vw, 4.05rem);
+  font-weight: 400;
+  line-height: 1.07;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  max-width: 14ch;
+  overflow-wrap: break-word;
+}
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.hero-hi {
+  margin: 1rem 0 0;
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.hero-lede {
+  margin: 1.05rem 0 0;
+  max-width: 44ch;
+  font-size: clamp(0.98rem, 1.15vw, 1.06rem);
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1.65rem;
+}
+
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: 1rem 1.75rem;
+  margin: 2rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.hero-meta dt {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero-meta dd {
+  margin: 0.28rem 0 0;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.hero-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--paper-warm);
+}
+
+.hero-media-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  flex: 1 1 auto;
+}
+
+.hero-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform-origin: center center;
+}
+
+.hero-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  padding: 0.7rem var(--gutter);
+  border-top: 1px solid var(--rule);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--paper);
+}
+
+.hero-caption span:first-child {
+  font-family: var(--font-display);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.85rem;
+  color: var(--metal-text);
+}
+
+@media (min-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.15fr);
+    min-height: min(670px, calc(100svh - 98px));
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(2rem, 4vh, 3.25rem) clamp(2rem, 4vw, 4rem) clamp(2rem, 4vh, 3rem) max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+  }
+
+  .hero-media {
+    border-left: 1px solid var(--rule);
+  }
+
+  .hero-media-frame {
+    aspect-ratio: auto;
+    min-height: 100%;
+    height: 100%;
+  }
+
+  .hero-caption {
+    padding-inline: 1.75rem;
+  }
+}
+
+/* ==========================================================================
+   Shared Editorial Section Headers & Figures
+   ========================================================================== */
+
+.section {
+  padding-block: var(--space-section);
+  border-bottom: 1px solid var(--rule);
+}
+
+.section-head {
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.section-head-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem 3rem;
+  align-items: end;
+}
+
+@media (min-width: 820px) {
+  .section-head-split {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+  }
+}
+
+.section-index {
+  margin: 0 0 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--metal-text);
+}
+
+.section h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.section h2 .alt {
+  margin-top: 0.45rem;
+  font-size: clamp(0.98rem, 1.4vw, 1.18rem);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.section-intro {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.body-copy {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.72;
+}
+
+.editorial-figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.figure-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-warm);
+}
+
+.figure-frame.portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.figure-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-editorial);
+}
+
+.figure-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  margin-top: 0.85rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.figure-caption span:first-child {
+  font-family: var(--font-display);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.88rem;
+  color: var(--metal-text);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   01 / Philosophy — Asymmetric Spread with Overlapping Quote Plate
+   ========================================================================== */
+
+.philosophy-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.philosophy-body {
+  min-width: 0;
+}
+
+.editorial-quote-plate {
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  margin-bottom: 1.75rem;
+  background: var(--paper);
+  border-left: 2px solid var(--metal);
+  border-top: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.pull-statement {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 2.1vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.tenet-list {
+  list-style: none;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.tenet-list li {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.tenet-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--metal-text);
+  line-height: 1.4;
+}
+
+.tenet-list h3 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.tenet-list p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+@media (min-width: 920px) {
+  .philosophy-layout {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 3.5rem;
+  }
+
+  .editorial-quote-plate {
+    margin-top: 2.25rem;
+    margin-left: -4.5rem;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 18px 40px -28px rgba(22, 48, 43, 0.25);
+  }
+}
+
+/* ==========================================================================
+   02 / Services — Architectural Ruled Ledger + Portrait Plate
+   ========================================================================== */
+
+.services {
+  background: var(--paper-warm);
+}
+
+.services-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.services-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-strong);
+  min-width: 0;
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 2.8rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: clamp(1.4rem, 2.6vw, 2rem);
+  border-bottom: 1px solid var(--rule);
+  transition: padding-left 260ms var(--ease-editorial), border-color 260ms ease;
+}
+
+.service-row:hover {
+  border-bottom-color: var(--metal);
+}
+
+.service-code {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--metal-text);
+  padding-top: 0.25rem;
+}
+
+.service-content h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 2vw, 1.72rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.service-content p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+  max-width: 48ch;
+}
+
+@media (min-width: 920px) {
+  .services-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+
+  .services-figure {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+/* ==========================================================================
+   03 / Doctors — Refined Editorial Physician Cards
+   ========================================================================== */
+
+.doctors-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 820px) {
+  .doctors-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+}
+
+.doctor-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.6rem, 3vw, 2.25rem);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--ink);
+  min-width: 0;
+  transition: border-color 260ms ease, transform 280ms var(--ease-editorial);
+}
+
+.doctor-card:hover {
+  border-top-color: var(--metal);
+  transform: translateY(-2px);
+}
+
+.doctor-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.doctor-roman {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.45rem;
+  color: var(--metal-text);
+  line-height: 1;
+}
+
+.doctor-schedule-tag {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.25rem 0.6rem;
+  background: var(--soft);
+}
+
+.doctor-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 2vw, 1.6rem);
+  font-weight: 400;
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+.doctor-qual {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.doctor-bio {
+  margin: 1.15rem 0 1.65rem;
+  font-size: 0.94rem;
+  color: var(--muted);
+  flex: 1 1 auto;
+}
+
+.doctor-days {
+  margin: 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.doctor-days dt {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.doctor-days dd {
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   04 / Fees — Soft Sage Folio Panel + Still Life
+   ========================================================================== */
+
+.fees-panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding: clamp(1.75rem, 4.5vw, 3.75rem);
+  background: var(--soft);
+  border: 1px solid var(--rule);
+  align-items: center;
+}
+
+.fees-content {
+  min-width: 0;
+}
+
+.fees-content .section-head {
+  margin-bottom: 1.25rem;
+}
+
+.fee-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.fee-table th {
+  padding: 0.8rem 0;
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--rule);
+}
+
+.fee-table th:last-child {
+  text-align: right;
+}
+
+.fee-table td {
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1rem;
+  color: var(--ink);
+  vertical-align: baseline;
+}
+
+.fee-table td.fee-amount {
+  padding-left: 1rem;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.fee-footnote {
+  margin: 1.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.fees-figure .figure-frame {
+  border: 1px solid rgba(168, 128, 58, 0.45);
+}
+
+@media (min-width: 920px) {
+  .fees-panel {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+/* ==========================================================================
+   05 / Reviews — Deep Forest-Teal Editorial Spread
+   ========================================================================== */
+
+.reviews {
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom-color: var(--rule-on-dark);
+}
+
+.reviews .section-index {
+  color: var(--metal-light);
+}
+
+.reviews h2 {
+  color: var(--paper);
+}
+
+.reviews h2 .alt {
+  color: var(--ink-on-dark-muted);
+}
+
+.reviews .section-intro {
+  color: var(--ink-on-dark-muted);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 820px) {
+  .reviews-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.85rem 0 0;
+  border-top: 1px solid var(--rule-on-dark);
+  min-width: 0;
+}
+
+.review-mark {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  line-height: 0.8;
+  color: var(--metal-light);
+}
+
+.review-quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.48rem);
+  font-weight: 400;
+  line-height: 1.42;
+  color: var(--paper);
+  flex: 1 1 auto;
+}
+
+.review-author {
+  margin: 1.5rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--metal-light);
+}
+
+.reviews-note {
+  margin: 2.75rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule-on-dark);
+  font-size: 0.82rem;
+  color: var(--ink-on-dark-muted);
+}
+
+/* ==========================================================================
+   06 / Book a Visit — Concierge Desk + Enquiry Form
+   ========================================================================== */
+
+.book-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.book-intro,
+.book-form-wrap {
+  min-width: 0;
+}
+
+.book-intro .section-head {
+  margin-bottom: 1.25rem;
+}
+
+.direct-desk {
+  margin-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.direct-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.direct-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.enquiry {
+  padding: clamp(1.5rem, 3.8vw, 2.65rem);
+  background: var(--paper-warm);
+  border: 1px solid var(--rule);
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+}
+
+@media (min-width: 600px) {
+  .field-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.2rem;
+  min-width: 0;
+}
+
+.field-grid .field {
+  margin-bottom: 0;
+}
+
+.field-grid + .field-grid,
+.field-grid + .field {
+  margin-top: 1.2rem;
+}
+
+.field label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.72rem 0.9rem;
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  color: var(--ink);
+  font-size: 0.96rem;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.field textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--accent);
+  background: #FFFFFF;
+}
+
+.form-note {
+  margin: 0.35rem 0 1.25rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.form-status {
+  margin: 1rem 0 0;
+  min-height: 1.4em;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.form-status:not(:empty) {
+  padding: 0.85rem 1rem;
+  background: var(--soft);
+  border-left: 2px solid var(--accent);
+}
+
+@media (min-width: 920px) {
+  .book-layout {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}
+
+/* ==========================================================================
+   07 / Timings and Location + Architectural SVG Map Placeholder
+   ========================================================================== */
+
+.visit {
+  background: var(--paper-warm);
+}
+
+.visit-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.visit-details,
+.map-placeholder {
+  min-width: 0;
+}
+
+.visit-block + .visit-block {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.visit-subhead {
+  margin: 0 0 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--metal-text);
+}
+
+.hours-board dl {
+  margin: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.hours-board dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem 1.25rem;
+  padding-block: 0.95rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hours-board dt {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.hours-board dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.clinic-address {
+  font-style: normal;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.9vw, 1.45rem);
+  line-height: 1.42;
+  color: var(--ink);
+  margin-bottom: 0.85rem;
+}
+
+.visit-contact-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: 1.25rem 2rem;
+}
+
+.map-placeholder {
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  padding: 0.65rem;
+}
+
+.map-placeholder svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 920px) {
+  .visit-layout {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
+}
+
+/* ==========================================================================
+   08 / Privacy Notice
+   ========================================================================== */
+
+.privacy {
+  padding-block: clamp(3rem, 6vw, 4.75rem);
+  background: var(--paper);
+}
+
+.privacy-inner {
+  max-width: 48rem;
+}
+
+.privacy h2 {
+  font-size: clamp(1.55rem, 2.3vw, 2.05rem);
+  margin-bottom: 0.95rem;
+}
+
+.privacy-copy {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  background: var(--ink);
+  color: var(--paper);
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--rule-on-dark);
+}
+
+.footer-wordmark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 400;
+  color: var(--paper);
+}
+
+.footer-place {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-on-dark-muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.75rem;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--paper);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(223, 192, 133, 0.5);
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.footer-links a:hover {
+  color: var(--metal-light);
+  border-color: var(--metal-light);
+}
+
+@media (min-width: 760px) {
+  .footer-links a {
+    min-height: auto;
+    padding-bottom: 0.15rem;
+  }
+}
+
+.footer-legal {
+  margin-top: 1.85rem;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--ink-on-dark-muted);
+  max-width: 58rem;
+}
+
+.footer-legal p {
+  margin: 0 0 0.55rem;
+}
+
+.footer-legal .sample-note {
+  color: var(--paper);
+  letter-spacing: 0.02em;
+}
+
+.footer-licence {
+  margin-top: 0.85rem;
+  margin-bottom: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--metal-light);
+}
+
+/* ==========================================================================
+   Mobile Sticky Contact Dock (< 760px) & Desktop Floating WhatsApp (>= 760px)
+   ========================================================================== */
+
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--ink);
+  border-top: 1px solid rgba(168, 128, 58, 0.45);
+  box-shadow: 0 -8px 24px rgba(22, 48, 43, 0.18);
+}
+
+.dock-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0.45rem 0.5rem;
+  text-decoration: none;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.dock-call {
+  background: var(--paper);
+  color: var(--ink);
+  border-right: 1px solid var(--rule-strong);
+}
+
+.dock-wa {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.dock-kicker {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.dock-num {
+  margin-top: 0.15rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.float-wa {
+  display: none;
+}
+
+@media (min-width: 760px) {
+  .dock {
+    display: none;
+  }
+
+  .float-wa {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 45;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    padding: 0.65rem 1.2rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid rgba(223, 192, 133, 0.55);
+    text-decoration: none;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    box-shadow: 0 12px 28px -12px rgba(22, 48, 43, 0.45);
+    transition: background-color 220ms ease, transform 240ms var(--ease-editorial), border-color 220ms ease;
+  }
+
+  .float-wa:hover {
+    background: var(--accent);
+    border-color: var(--metal-light);
+    transform: translateY(-2px);
+  }
+
+  .float-wa-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--metal-light);
+    flex-shrink: 0;
+  }
+}
+
+/* ==========================================================================
+   Motion — Scroll Reveal & Subtle Ken Burns (Motion-Safe Only)
+   ========================================================================== */
+
+@keyframes ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-media-frame img {
+    animation: ken-burns 26s ease-in-out infinite alternate;
+  }
+
+  .editorial-figure:hover .figure-frame img {
+    transform: scale(1.025);
+  }
+
+  .reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 720ms var(--ease-editorial), transform 720ms var(--ease-editorial);
+  }
+
+  .reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-media-frame img,
+  .editorial-figure:hover .figure-frame img {
+    animation: none;
+    transform: none;
+    transition: none;
+  }
+
+  .reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Claude review 6 Dec: on phones/tablets show the hero photo first, so the first screen has imagery */
+@media (max-width: 959px) {
+  .hero-media { order: -1; }
+  .hero-media-frame { aspect-ratio: 16 / 9; max-height: 34svh; }
+  .hero-caption { display: none; }
+}

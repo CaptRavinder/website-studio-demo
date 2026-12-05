@@ -1,0 +1,1484 @@
+/* ==========================================================================
+   Marque Auto Atelier — Signature Editorial Stylesheet
+   Palette: Carbon Black, Graphite, Champagne-Copper
+   ========================================================================== */
+
+:root {
+  --paper: #0E0F11;
+  --paper-deep: #090A0C;
+  --soft: #1B1D21;
+  --soft-elevated: #22252A;
+  --ink: #ECE8E1;
+  --muted: #A39E95;
+  --accent: #C8925A;
+  --accent-hover: #D8A46E;
+  --metal: #C8925A;
+
+  --rule: rgba(236, 232, 225, 0.13);
+  --rule-strong: rgba(236, 232, 225, 0.25);
+  --rule-metal: rgba(200, 146, 90, 0.45);
+
+  --font-display: 'Michroma', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter Tight', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ar: 'Segoe UI', Tahoma, 'Noto Naskh Arabic', sans-serif;
+
+  --container: 1320px;
+  --gutter: clamp(1.15rem, 3.6vw, 3.25rem);
+  --section-space: clamp(4.25rem, 8.5vw, 8rem);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(0.98rem, 0.94rem + 0.18vw, 1.08rem);
+  line-height: 1.65;
+  letter-spacing: 0.005em;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+[lang="ar"] {
+  font-family: var(--font-ar);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Bilingual Toggle Visibility */
+.alt {
+  display: none;
+}
+
+.show-alt .alt {
+  display: block;
+}
+
+/* Container */
+.container {
+  width: min(var(--container), calc(100% - (var(--gutter) * 2)));
+  margin-inline: auto;
+}
+
+/* Sample Banner (First child in body, static & understated) */
+.sample-banner {
+  margin: 0;
+  padding: 0.45rem var(--gutter);
+  background-color: var(--paper-deep);
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.85rem 1.25rem;
+  background-color: var(--accent);
+  color: var(--paper);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.skip-link:focus-visible {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+/* ==========================================================================
+   Sticky Minimal Header
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(14, 15, 17, 0.92);
+  border-bottom: 1px solid var(--rule);
+}
+
+@supports (backdrop-filter: blur(12px)) {
+  .site-header {
+    background-color: rgba(14, 15, 17, 0.84);
+    backdrop-filter: blur(12px);
+  }
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 66px;
+}
+
+.wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  line-height: 1.15;
+  flex-shrink: 0;
+}
+
+.wordmark-main {
+  font-family: var(--font-display);
+  font-size: clamp(0.8rem, 1.15vw, 0.96rem);
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.wordmark-sub {
+  font-family: var(--font-body);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--accent);
+  margin-top: 2px;
+}
+
+.site-nav {
+  display: none;
+  align-items: center;
+  gap: clamp(1.5rem, 2.6vw, 2.5rem);
+}
+
+.site-nav a {
+  position: relative;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.5rem 0;
+  transition: color 220ms ease;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.25rem;
+  height: 1px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--ink);
+}
+
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 72px;
+  padding: 0.45rem 0.9rem;
+  background-color: transparent;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-family: var(--font-ar);
+  font-size: 0.92rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 220ms ease, color 220ms ease, background-color 220ms ease;
+}
+
+.lang-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.lang-toggle[aria-pressed="true"] {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.header-call {
+  display: none;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--rule-metal);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease;
+}
+
+.header-call:hover {
+  background-color: var(--soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (min-width: 900px) {
+  .site-nav {
+    display: flex;
+  }
+
+  .header-call {
+    display: inline-flex;
+  }
+}
+
+/* ==========================================================================
+   Hero — Full-Bleed Atmospheric Night Atelier
+   Engineered so the entire primary CTA is visible above the fold on
+   1280x800 and 1440x900 screens without scrolling.
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(500px, calc(100vh - 100px), 760px);
+  min-height: clamp(500px, calc(100svh - 100px), 760px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--paper-deep);
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 52%;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(96deg, rgba(14, 15, 17, 0.94) 0%, rgba(14, 15, 17, 0.8) 46%, rgba(14, 15, 17, 0.34) 100%),
+    linear-gradient(180deg, rgba(14, 15, 17, 0.45) 0%, rgba(14, 15, 17, 0.1) 42%, rgba(14, 15, 17, 0.88) 100%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(2rem, 4.5vh, 3.5rem);
+  padding-top: clamp(2.5rem, 6vh, 4.25rem);
+  padding-bottom: clamp(1.75rem, 3.5vh, 2.5rem);
+  min-height: inherit;
+}
+
+.hero-copy {
+  max-width: 44rem;
+  margin-block: auto;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.42rem, 2.85vw + 0.55rem, 2.75rem);
+  line-height: 1.24;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.hero-lede {
+  margin: 1.25rem 0 0;
+  max-width: 36rem;
+  font-size: clamp(1rem, 1.15vw + 0.65rem, 1.16rem);
+  line-height: 1.62;
+  color: #DDD8CE;
+}
+
+.hero-alt {
+  margin: 1rem 0 0;
+  max-width: 36rem;
+  padding-right: 0.9rem;
+  border-right: 2px solid var(--accent);
+  font-family: var(--font-ar);
+  font-size: clamp(1rem, 1.3vw, 1.18rem);
+  line-height: 1.75;
+  color: var(--accent);
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: isolate;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.25rem;
+  margin-top: clamp(1.45rem, 3vh, 2rem);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.85rem 1.65rem;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--paper);
+}
+
+.btn-ghost {
+  background-color: rgba(14, 15, 17, 0.45);
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Hero bottom architectural ledger */
+.hero-ledger {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.hero-ledger-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ledger-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ledger-value {
+  font-size: 0.9rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 759.98px) {
+  .hero-ledger {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Shared Editorial Section Typography & Structure
+   ========================================================================== */
+
+.section {
+  padding-block: var(--section-space);
+  border-bottom: 1px solid var(--rule);
+}
+
+.kicker {
+  margin: 0 0 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.12rem, 1.65vw + 0.5rem, 1.85rem);
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.section h2 .alt {
+  margin-top: 0.5rem;
+  font-family: var(--font-ar);
+  font-size: clamp(1rem, 1.2vw + 0.5rem, 1.22rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.65;
+  color: var(--accent);
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: isolate;
+}
+
+.section-head {
+  max-width: 46rem;
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.75rem);
+}
+
+.section-note {
+  margin: 1.15rem 0 0;
+  color: var(--muted);
+  max-width: 38rem;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 1.25rem;
+  padding-bottom: 0.25rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule-metal);
+  transition: color 220ms ease, border-color 220ms ease;
+}
+
+.text-link:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.meta-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   01 / The Atelier — Asymmetric Editorial Intro & Photographic Plates
+   ========================================================================== */
+
+.atelier-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .atelier-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+}
+
+.editorial-lead {
+  margin: 1.75rem 0 0;
+  font-size: clamp(1.06rem, 1.2vw + 0.65rem, 1.26rem);
+  line-height: 1.58;
+  color: var(--ink);
+}
+
+.editorial-body {
+  margin: 1.1rem 0 0;
+  color: var(--muted);
+  max-width: 40rem;
+}
+
+.pillars {
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+  border-top: 1px solid var(--rule);
+}
+
+.pillar {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pillar-num {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  padding-top: 0.15rem;
+}
+
+.pillar h3 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.pillar p {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* Photographic Plates */
+.atelier-feature,
+.diptych-item {
+  margin: 0;
+}
+
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--soft);
+  border: 1px solid var(--rule);
+}
+
+.media-portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .media-frame:hover img {
+    transform: scale(1.03);
+  }
+}
+
+.plate-caption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: baseline;
+  margin-top: 0.95rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule);
+}
+
+.plate-num {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.plate-text {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Overlapping editorial accent plate on desktop feature figure */
+@media (min-width: 960px) {
+  .atelier-feature {
+    position: relative;
+  }
+
+  .atelier-feature .plate-caption {
+    position: relative;
+    margin-top: -2.75rem;
+    margin-left: -2.25rem;
+    margin-right: 2.25rem;
+    padding: 1.15rem 1.35rem;
+    background-color: var(--soft);
+    border: 1px solid var(--rule-metal);
+    z-index: 2;
+  }
+}
+
+/* Offset Diptych Gallery */
+.atelier-diptych {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+}
+
+@media (min-width: 760px) {
+  .atelier-diptych {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items: start;
+  }
+
+  .diptych-offset {
+    margin-top: clamp(2.5rem, 6vw, 5rem);
+  }
+}
+
+/* ==========================================================================
+   02 / Services — Architectural Price Ledger
+   ========================================================================== */
+
+.services {
+  background-color: var(--paper-deep);
+}
+
+.services-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .services-layout {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  }
+
+  .services-intro {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+.service-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  gap: 0.75rem 1.25rem;
+  align-items: baseline;
+  padding-block: clamp(1.35rem, 2.5vw, 1.85rem);
+  border-bottom: 1px solid var(--rule);
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.service-row:hover {
+  border-bottom-color: var(--rule-metal);
+}
+
+.service-index {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  transition: color 220ms ease;
+}
+
+.service-row:hover .service-index {
+  color: var(--accent);
+}
+
+.service-info h3 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.06rem, 1.2vw + 0.65rem, 1.24rem);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.service-info p {
+  margin: 0.3rem 0 0;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.service-price {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1vw + 0.6rem, 1.08rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  white-space: nowrap;
+  text-align: right;
+}
+
+@media (max-width: 520px) {
+  .service-row {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+
+  .service-price {
+    grid-column: 2;
+    text-align: left;
+    margin-top: 0.25rem;
+  }
+}
+
+/* ==========================================================================
+   03 / Marques — Typographic Gallery Grid (No Logos)
+   ========================================================================== */
+
+.brand-index {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+
+@media (min-width: 680px) {
+  .brand-index {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .brand-index {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.brand-index li {
+  display: flex;
+  align-items: center;
+  min-height: 76px;
+  padding: 1rem 0.85rem;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-display);
+  font-size: clamp(0.66rem, 0.8vw + 0.4rem, 0.92rem);
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+@media (min-width: 680px) {
+  .brand-index li {
+    padding: 1.2rem 1.35rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+.brand-index li:hover {
+  background-color: var(--soft);
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   04 / Reviews — Quiet Editorial Voices
+   ========================================================================== */
+
+.reviews {
+  background-color: var(--paper-deep);
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 820px) {
+  .review-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.5rem, 2.8vw, 2.4rem);
+  background-color: var(--soft);
+  border: 1px solid var(--rule);
+}
+
+@media (min-width: 820px) {
+  .review-card {
+    background-color: transparent;
+    border: none;
+    border-right: 1px solid var(--rule);
+  }
+
+  .review-card:last-child {
+    border-right: none;
+  }
+}
+
+.review-index {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.review-card blockquote {
+  margin: 0;
+}
+
+.review-card blockquote p {
+  margin: 0;
+  font-size: clamp(1.06rem, 1.15vw + 0.65rem, 1.24rem);
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.review-author {
+  margin: 1.75rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+}
+
+.demo-caption {
+  margin: 1.5rem 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   05 / Quote & Enquiry Form
+   ========================================================================== */
+
+.book-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .book-layout {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  }
+}
+
+.process-steps {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.process-steps li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: baseline;
+  padding-block: 0.95rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.step-num {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.direct-lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  margin-top: 2rem;
+}
+
+.direct-lines p {
+  margin: 0;
+}
+
+.direct-lines a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule-metal);
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.direct-lines a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.book-panel {
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  background-color: var(--soft);
+  border: 1px solid var(--rule);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 600px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field-full {
+    grid-column: 1 / -1;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.field label {
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.95rem;
+  background-color: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  color: var(--ink);
+  font-size: 0.98rem;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.field textarea {
+  min-height: 108px;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+.field select {
+  cursor: pointer;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--rule-metal);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--accent);
+  background-color: var(--paper-deep);
+}
+
+.form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 1.65rem;
+}
+
+.demo-form-note {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.form-status {
+  margin: 1.1rem 0 0;
+  min-height: 1.4em;
+  font-size: 0.94rem;
+  color: var(--accent);
+  line-height: 1.55;
+}
+
+.form-status:not(:empty) {
+  padding: 0.9rem 1rem;
+  background-color: rgba(200, 146, 90, 0.1);
+  border-left: 2px solid var(--accent);
+}
+
+/* ==========================================================================
+   06 / Timings & Location
+   ========================================================================== */
+
+.visit {
+  background-color: var(--paper-deep);
+}
+
+.visit-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .visit-layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}
+
+.visit-block {
+  margin-top: 2rem;
+}
+
+.visit-address {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 28rem;
+}
+
+.hours-board {
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.hours-board dl {
+  margin: 0;
+}
+
+.hours-board dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hours-board dt {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.hours-board dd {
+  margin: 0;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.visit-contacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1.25rem;
+}
+
+.visit-contacts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.98rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.visit-contacts a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Architectural Inline SVG Map Placeholder */
+.map-placeholder {
+  position: relative;
+  border: 1px solid var(--rule-strong);
+  background-color: var(--soft);
+  overflow: hidden;
+}
+
+.map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-badge {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  max-width: calc(100% - 1.7rem);
+  padding: 0.35rem 0.65rem;
+  background-color: rgba(14, 15, 17, 0.88);
+  border: 1px solid var(--rule-metal);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Privacy Notice
+   ========================================================================== */
+
+.privacy {
+  padding-block: clamp(2.75rem, 5vw, 4rem);
+}
+
+.privacy-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 3rem;
+  align-items: baseline;
+}
+
+@media (min-width: 820px) {
+  .privacy-inner {
+    grid-template-columns: minmax(0, 0.35fr) minmax(0, 0.65fr);
+  }
+}
+
+.privacy h2 {
+  font-size: clamp(0.95rem, 1.1vw + 0.45rem, 1.18rem);
+}
+
+.privacy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--paper-deep);
+  padding-block: clamp(2.75rem, 5vw, 4.25rem);
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 4rem;
+}
+
+@media (min-width: 820px) {
+  .footer-inner {
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  }
+}
+
+.footer-wordmark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+.footer-loc {
+  margin: 0.65rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.footer-meta p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.footer-meta p + p {
+  margin-top: 0.6rem;
+}
+
+.footer-meta .sample-note {
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.footer-licence {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Mobile Sticky Contact Dock (< 760px) & Desktop Floating WhatsApp (>= 760px)
+   ========================================================================== */
+
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background-color: var(--paper-deep);
+  border-top: 1px solid var(--rule-metal);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.dock-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0.5rem 0.65rem;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.dock-call {
+  background-color: var(--soft);
+  color: var(--ink);
+  border-right: 1px solid var(--rule);
+}
+
+.dock-wa {
+  background-color: var(--accent);
+  color: var(--paper);
+}
+
+.dock-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.dock-sub {
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.float-wa {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 45;
+  display: none;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 46px;
+  padding: 0.65rem 1.15rem;
+  background-color: rgba(14, 15, 17, 0.94);
+  border: 1px solid var(--rule-metal);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease;
+}
+
+.float-wa:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+.float-wa-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  transition: background-color 220ms ease;
+}
+
+.float-wa:hover .float-wa-dot {
+  background-color: var(--paper);
+}
+
+@media (max-width: 759.98px) {
+  body {
+    padding-bottom: 68px;
+  }
+
+  .dock {
+    display: grid;
+  }
+
+  .float-wa {
+    display: none;
+  }
+}
+
+@media (min-width: 760px) {
+  .dock {
+    display: none;
+  }
+
+  .float-wa {
+    display: inline-flex;
+  }
+}
+
+/* ==========================================================================
+   Motion — Subtle Scroll Reveal & Gentle Hero Drift
+   Only active when JS sets html.reveal-ready and reduced motion is not set.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-media img {
+    animation: hero-drift 26s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  @keyframes hero-drift {
+    0% {
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+    100% {
+      transform: scale(1.06) translate3d(-1%, -0.8%, 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
