@@ -11,7 +11,11 @@
     main { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
     h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
     p { color: #52606d; margin: 0 0 1.5rem; }
-    ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+    main { max-width: 52rem; }
+    ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.4rem; }
+    li > strong { display: block; margin-bottom: .4rem; }
+    .pair { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+    b { display: block; }
     a { display: block; padding: .9rem 1rem; background: #fff; border: 1px solid #d9d6cc; border-radius: 8px; color: inherit; text-decoration: none; }
     a:hover, a:focus-visible { border-color: #1f2933; }
     strong { display: block; }
@@ -22,16 +26,16 @@
 <body>
   <main>
     <h1>Sample websites by Website Studio</h1>
-    <p>These are examples only. Every business below is made up, the pages are not live, and the text was drafted with AI help.</p>
+    <p>Two design styles for each trade: Classic and Modern premium. These are examples only. Every business below is made up, the pages are not live, and the text was drafted with AI help.</p>
     <ul>
-      <li><a href="india-clinic/"><strong>Sahyadri Family Clinic</strong><span>Clinic · Pune, India</span></a></li>
-      <li><a href="india-coaching/"><strong>Vidya Path Coaching</strong><span>Coaching centre · Jaipur, India</span></a></li>
-      <li><a href="india-salon/"><strong>Gulmohar Hair and Beauty</strong><span>Salon · Bengaluru, India</span></a></li>
-      <li><a href="india-restaurant/"><strong>Coastal Thali House</strong><span>Restaurant · Mangaluru, India</span></a></li>
-      <li><a href="uae-clinic/"><strong>Al Noor Family Medical Centre</strong><span>Clinic · Sharjah, UAE</span></a></li>
-      <li><a href="uae-salon/"><strong>Rose Sand Ladies Salon</strong><span>Salon · Dubai, UAE</span></a></li>
-      <li><a href="uae-garage/"><strong>Desert Gear Auto Service</strong><span>Car garage · Abu Dhabi, UAE</span></a></li>
-      <li><a href="uae-cafe/"><strong>Qahwa Corner Café</strong><span>Café · Ajman, UAE</span></a></li>
+      <li><strong>Clinic, India</strong><div class="pair"><a href="india-clinic/"><b>Classic</b><span>Sahyadri Family Clinic, Pune</span></a><a href="india-clinic-premium/"><b>Modern premium</b><span>Neelgiri Family Clinic, Sector 49, Gurugram</span></a></div></li>
+      <li><strong>Coaching centre, India</strong><div class="pair"><a href="india-coaching/"><b>Classic</b><span>Vidya Path Coaching, Jaipur</span></a><a href="india-coaching-premium/"><b>Modern premium</b><span>Shiksha Square Classes, Sector 56, Gurugram</span></a></div></li>
+      <li><strong>Salon, India</strong><div class="pair"><a href="india-salon/"><b>Classic</b><span>Gulmohar Hair and Beauty, Bengaluru</span></a><a href="india-salon-premium/"><b>Modern premium</b><span>Mehfil Unisex Salon, DLF Phase 4, Gurugram</span></a></div></li>
+      <li><strong>Restaurant, India</strong><div class="pair"><a href="india-restaurant/"><b>Classic</b><span>Coastal Thali House, Mangaluru</span></a><a href="india-restaurant-premium/"><b>Modern premium</b><span>Haldi Ghar Kitchen, Golf Course Road, Gurugram</span></a></div></li>
+      <li><strong>Clinic, UAE</strong><div class="pair"><a href="uae-clinic/"><b>Classic</b><span>Al Noor Family Medical Centre, Sharjah</span></a><a href="uae-clinic-premium/"><b>Modern premium</b><span>Marina Bay Medical Centre, Al Nahda, Dubai</span></a></div></li>
+      <li><strong>Salon, UAE</strong><div class="pair"><a href="uae-salon/"><b>Classic</b><span>Rose Sand Ladies Salon, Dubai</span></a><a href="uae-salon-premium/"><b>Modern premium</b><span>Lulu Pearl Ladies Salon, Karama, Dubai</span></a></div></li>
+      <li><strong>Car garage, UAE</strong><div class="pair"><a href="uae-garage/"><b>Classic</b><span>Desert Gear Auto Service, Abu Dhabi</span></a><a href="uae-garage-premium/"><b>Modern premium</b><span>Falcon Torque Auto Works, Al Quoz, Dubai</span></a></div></li>
+      <li><strong>Café, UAE</strong><div class="pair"><a href="uae-cafe/"><b>Classic</b><span>Qahwa Corner Café, Ajman</span></a><a href="uae-cafe-premium/"><b>Modern premium</b><span>Dalla and Date Café, Al Barsha, Dubai</span></a></div></li>
     </ul>
     <footer>Not a real business listing. Pages are hidden from search engines. No cookies, no tracking.</footer>
   </main>
