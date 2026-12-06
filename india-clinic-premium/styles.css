@@ -3,7 +3,7 @@
   --paper: #F2F6F5;
   --ink: #0F2F36;
   --muted: #4A6469;
-  --accent: #1E7A72;
+  --accent: #18706A;
   --accent-ink: #FFFFFF;
   --panel: #DDEBE8;
   --line: #B9D0CB;
@@ -188,7 +188,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .dock { position: fixed; inset: auto 0 0 0; z-index: 30; display: grid; grid-template-columns: 1fr 1.4fr; gap: 0.5rem; padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
 .dock a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; font-weight: 700; text-decoration: none; }
 .dock-call { border: 2px solid var(--ink); color: var(--ink); }
-.dock-wa { background: #1FA855; color: #fff; }
+.dock-wa { background: #15803D; color: #fff; }
 .wa-float { display: none; }
 @media (min-width: 900px) {
   .dock { display: none; }
